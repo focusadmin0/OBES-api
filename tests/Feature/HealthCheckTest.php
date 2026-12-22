@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class HealthCheckTest extends TestCase
@@ -13,9 +11,8 @@ class HealthCheckTest extends TestCase
         $this->getJson('/api/health')
             ->assertOk()
             ->assertJson([
-                'status'   => 'ok',
+                'status' => 'ok',
                 'database' => 'ok',
             ]);
     }
-
 }

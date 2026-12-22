@@ -1,0 +1,552 @@
+[1mdiff --git a/composer.json b/composer.json[m
+[1mindex 9a90dec..f06fe50 100644[m
+[1m--- a/composer.json[m
+[1m+++ b/composer.json[m
+[36m@@ -18,7 +18,8 @@[m
+         "laravel/pint": "^1.27",[m
+         "mockery/mockery": "^1.6",[m
+         "nunomaduro/collision": "^8.6",[m
+[31m-        "phpunit/phpunit": "^12.5.12"[m
+[32m+[m[32m        "pestphp/pest": "^5.5",[m
+[32m+[m[32m        "pestphp/pest-plugin-laravel": "^5.0"[m
+     },[m
+     "autoload": {[m
+         "psr-4": {[m
+[36m@@ -48,6 +49,7 @@[m
+         "test": [[m
+             "@php artisan config:clear --ansi @no_additional_args",[m
+             "@php artisan test"[m
+[32m+[m[41m            [m
+         ],[m
+         "post-autoload-dump": [[m
+             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",[m
+[36m@@ -66,7 +68,9 @@[m
+         ],[m
+         "pre-package-uninstall": [[m
+             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"[m
+[31m-        ][m
+[32m+[m[32m        ],[m
+[32m+[m[32m        "lint": "pint",[m
+[32m+[m[32m        "lint:check": "pint --test"[m
+     },[m
+     "extra": {[m
+         "laravel": {[m
+[1mdiff --git a/composer.lock b/composer.lock[m
+[1mindex 6ac276d..040ea74 100644[m
+[1m--- a/composer.lock[m
+[1m+++ b/composer.lock[m
+[36m@@ -4,7 +4,7 @@[m
+         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",[m
+         "This file is @generated automatically"[m
+     ],[m
+[31m-    "content-hash": "3492741706fa63068ec0b91d799e9561",[m
+[32m+[m[32m    "content-hash": "ec9cdcdcf6d631c43db86e3d48a24825",[m
+     "packages": [[m
+         {[m
+             "name": "brick/math",[m
+[36m@@ -6334,6 +6334,149 @@[m
+         }[m
+     ],[m
+     "packages-dev": [[m
+[32m+[m[32m        {[m
+[32m+[m[32m            "name": "brianium/paratest",[m
+[32m+[m[32m            "version": "v7.29.0",[m
+[32m+[m[32m            "source": {[m
+[32m+[m[32m                "type": "git",[m
+[32m+[m[32m                "url": "https://github.com/paratestphp/paratest.git",[m
+[32m+[m[32m                "reference": "2e4bbc8340be877d4f1a82f993a387e2c8c76272"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "dist": {[m
+[32m+[m[32m                "type": "zip",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/paratestphp/paratest/zipball/2e4bbc8340be877d4f1a82f993a387e2c8c76272",[m
+[32m+[m[32m                "reference": "2e4bbc8340be877d4f1a82f993a387e2c8c76272",[m
+[32m+[m[32m                "shasum": ""[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require": {[m
+[32m+[m[32m                "ext-dom": "*",[m
+[32m+[m[32m                "ext-pcre": "*",[m
+[32m+[m[32m                "ext-reflection": "*",[m
+[32m+[m[32m                "ext-simplexml": "*",[m
+[32m+[m[32m                "fidry/cpu-core-counter": "^1.4.1",[m
+[32m+[m[32m                "jean85/pretty-package-versions": "^2.1.1",[m
+[32m+[m[32m                "php": "~8.4.0 || ~8.5.0 || ~8.6.0",[m
+[32m+[m[32m                "phpunit/php-code-coverage": "^14.5.2",[m
+[32m+[m[32m                "phpunit/php-file-iterator": "^7.0.2",[m
+[32m+[m[32m                "phpunit/php-timer": "^9",[m
+[32m+[m[32m                "phpunit/phpunit": "^13.4.7",[m
+[32m+[m[32m                "sebastian/environment": "^9.3.3",[m
+[32m+[m[32m                "symfony/console": "^7.4.20 || ^8.1.8",[m
+[32m+[m[32m                "symfony/process": "^7.4.19 || ^8.1.7"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require-dev": {[m
+[32m+[m[32m                "doctrine/coding-standard": "^14.0.0",[m
+[32m+[m[32m                "ext-pcntl": "*",[m
+[32m+[m[32m                "ext-pcov": "*",[m
+[32m+[m[32m                "ext-posix": "*",[m
+[32m+[m[32m                "phpstan/phpstan": "^2.3.5",[m
+[32m+[m[32m                "phpstan/phpstan-deprecation-rules": "^2.0.5",[m
+[32m+[m[32m                "phpstan/phpstan-phpunit": "^2.1.2",[m
+[32m+[m[32m                "phpstan/phpstan-strict-rules": "^2.1.1",[m
+[32m+[m[32m                "symfony/filesystem": "^7.4.18 || ^8.1.6"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "bin": [[m
+[32m+[m[32m                "bin/paratest",[m
+[32m+[m[32m                "bin/paratest_for_phpstorm"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "type": "library",[m
+[32m+[m[32m            "autoload": {[m
+[32m+[m[32m                "psr-4": {[m
+[32m+[m[32m                    "ParaTest\\": [[m
+[32m+[m[32m                        "src/"[m
+[32m+[m[32m                    ][m
+[32m+[m[32m                }[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "notification-url": "https://packagist.org/downloads/",[m
+[32m+[m[32m            "license": [[m
+[32m+[m[32m                "MIT"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "authors": [[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "name": "Brian Scaturro",[m
+[32m+[m[32m                    "email": "scaturrob@gmail.com",[m
+[32m+[m[32m                    "role": "Developer"[m
+[32m+[m[32m                },[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "name": "Filippo Tessarotto",[m
+[32m+[m[32m                    "email": "zoeslam@gmail.com",[m
+[32m+[m[32m                    "role": "Developer"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "description": "Parallel testing for PHP",[m
+[32m+[m[32m            "homepage": "https://github.com/paratestphp/paratest",[m
+[32m+[m[32m            "keywords": [[m
+[32m+[m[32m                "concurrent",[m
+[32m+[m[32m                "parallel",[m
+[32m+[m[32m                "phpunit",[m
+[32m+[m[32m                "testing"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "support": {[m
+[32m+[m[32m                "issues": "https://github.com/paratestphp/paratest/issues",[m
+[32m+[m[32m                "source": "https://github.com/paratestphp/paratest/tree/v7.29.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "funding": [[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "url": "https://github.com/sponsors/Slamdunk",[m
+[32m+[m[32m                    "type": "github"[m
+[32m+[m[32m                },[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "url": "https://paypal.me/filippotessarotto",[m
+[32m+[m[32m                    "type": "paypal"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "time": "2026-11-14T20:49:33+00:00",[m
+[32m+[m[32m            "published-time": "2026-11-14T20:50:36+00:00"[m
+[32m+[m[32m        },[m
+[32m+[m[32m        {[m
+[32m+[m[32m            "name": "doctrine/deprecations",[m
+[32m+[m[32m            "version": "1.2.0",[m
+[32m+[m[32m            "source": {[m
+[32m+[m[32m                "type": "git",[m
+[32m+[m[32m                "url": "https://github.com/doctrine/deprecations.git",[m
+[32m+[m[32m                "reference": "d2e16653a734c8784c1851ad68b02f997b53ca82"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "dist": {[m
+[32m+[m[32m                "type": "zip",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/doctrine/deprecations/zipball/d2e16653a734c8784c1851ad68b02f997b53ca82",[m
+[32m+[m[32m                "reference": "d2e16653a734c8784c1851ad68b02f997b53ca82",[m
+[32m+[m[32m                "shasum": ""[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require": {[m
+[32m+[m[32m                "php": "^7.4 || ^8.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "conflict": {[m
+[32m+[m[32m                "phpunit/phpunit": "<=7.5 || >=14"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require-dev": {[m
+[32m+[m[32m                "doctrine/coding-standard": "^9 || ^12 || ^14",[m
+[32m+[m[32m                "phpstan/phpstan": "1.4.10 || 2.1.30",[m
+[32m+[m[32m                "phpstan/phpstan-phpunit": "^1.0 || ^2",[m
+[32m+[m[32m                "phpunit/phpunit": "^7.5 || ^8.5 || ^9.6 || ^10.5 || ^11.5 || ^12.4 || ^13.0",[m
+[32m+[m[32m                "psr/log": "^1 || ^2 || ^3"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "suggest": {[m
+[32m+[m[32m                "psr/log": "Allows logging deprecations via PSR-3 logger implementation"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "type": "library",[m
+[32m+[m[32m            "autoload": {[m
+[32m+[m[32m                "psr-4": {[m
+[32m+[m[32m                    "Doctrine\\Deprecations\\": "src"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "notification-url": "https://packagist.org/downloads/",[m
+[32m+[m[32m            "license": [[m
+[32m+[m[32m                "MIT"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "description": "A small layer on top of trigger_error(E_USER_DEPRECATED) or PSR-3 logging with options to disable all deprecations or selectively for packages.",[m
+[32m+[m[32m            "homepage": "https://www.doctrine-project.org/",[m
+[32m+[m[32m            "support": {[m
+[32m+[m[32m                "issues": "https://github.com/doctrine/deprecations/issues",[m
+[32m+[m[32m                "source": "https://github.com/doctrine/deprecations/tree/1.2.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "time": "2026-11-11T10:04:49+00:00",[m
+[32m+[m[32m            "published-time": "2026-11-11T10:12:24+00:00"[m
+[32m+[m[32m        },[m
+         {[m
+             "name": "fakerphp/faker",[m
+             "version": "v1.24.1",[m
+[36m@@ -6398,6 +6541,69 @@[m
+             "time": "2024-11-21T13:46:39+00:00",[m
+             "published-time": "2024-11-21T13:47:18+00:00"[m
+         },[m
+[32m+[m[32m        {[m
+[32m+[m[32m            "name": "fidry/cpu-core-counter",[m
+[32m+[m[32m            "version": "1.5.0",[m
+[32m+[m[32m            "source": {[m
+[32m+[m[32m                "type": "git",[m
+[32m+[m[32m                "url": "https://github.com/theofidry/cpu-core-counter.git",[m
+[32m+[m[32m                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "dist": {[m
+[32m+[m[32m                "type": "zip",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/theofidry/cpu-core-counter/zipball/89ae8704b52a5a762789503878ed632fc172b3cc",[m
+[32m+[m[32m                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc",[m
+[32m+[m[32m                "shasum": ""[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require": {[m
+[32m+[m[32m                "php": "^7.2 || ^8.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require-dev": {[m
+[32m+[m[32m                "fidry/makefile": "^0.2.0 || ^1.1.2",[m
+[32m+[m[32m                "fidry/php-cs-fixer-config": "^1.1.2",[m
+[32m+[m[32m                "phpstan/extension-installer": "^1.2.0",[m
+[32m+[m[32m                "phpstan/phpstan": "^2.0",[m
+[32m+[m[32m                "phpstan/phpstan-deprecation-rules": "^2.0.0",[m
+[32m+[m[32m                "phpstan/phpstan-phpunit": "^2.0",[m
+[32m+[m[32m                "phpstan/phpstan-strict-rules": "^2.0",[m
+[32m+[m[32m                "phpunit/phpunit": "^8.5.31 || ^9.5.26",[m
+[32m+[m[32m                "symfony/polyfill-mbstring": "^1.33",[m
+[32m+[m[32m                "webmozarts/strict-phpunit": "^7.5"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "type": "library",[m
+[32m+[m[32m            "autoload": {[m
+[32m+[m[32m                "psr-4": {[m
+[32m+[m[32m                    "Fidry\\CpuCoreCounter\\": "src/"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "notification-url": "https://packagist.org/downloads/",[m
+[32m+[m[32m            "license": [[m
+[32m+[m[32m                "MIT"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "authors": [[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "name": "Théo FIDRY",[m
+[32m+[m[32m                    "email": "theo.fidry@gmail.com"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "description": "Tiny utility to get the number of CPU cores.",[m
+[32m+[m[32m            "keywords": [[m
+[32m+[m[32m                "CPU",[m
+[32m+[m[32m                "core"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "support": {[m
+[32m+[m[32m                "issues": "https://github.com/theofidry/cpu-core-counter/issues",[m
+[32m+[m[32m                "source": "https://github.com/theofidry/cpu-core-counter/tree/1.5.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "funding": [[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "url": "https://github.com/theofidry",[m
+[32m+[m[32m                    "type": "github"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "time": "2026-12-02T09:50:32+00:00",[m
+[32m+[m[32m            "published-time": "2026-12-02T09:53:45+00:00"[m
+[32m+[m[32m        },[m
+         {[m
+             "name": "filp/whoops",[m
+             "version": "2.19.5",[m
+[36m@@ -6526,6 +6732,67 @@[m
+             "time": "2026-03-17T11:56:53+00:00",[m
+             "published-time": "2026-06-16T10:52:40+00:00"[m
+         },[m
+[32m+[m[32m        {[m
+[32m+[m[32m            "name": "jean85/pretty-package-versions",[m
+[32m+[m[32m            "version": "2.1.1",[m
+[32m+[m[32m            "source": {[m
+[32m+[m[32m                "type": "git",[m
+[32m+[m[32m                "url": "https://github.com/Jean85/pretty-package-versions.git",[m
+[32m+[m[32m                "reference": "4d7aa5dab42e2a76d99559706022885de0e18e1a"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "dist": {[m
+[32m+[m[32m                "type": "zip",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/Jean85/pretty-package-versions/zipball/4d7aa5dab42e2a76d99559706022885de0e18e1a",[m
+[32m+[m[32m                "reference": "4d7aa5dab42e2a76d99559706022885de0e18e1a",[m
+[32m+[m[32m                "shasum": ""[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require": {[m
+[32m+[m[32m                "composer-runtime-api": "^2.1.0",[m
+[32m+[m[32m                "php": "^7.4|^8.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require-dev": {[m
+[32m+[m[32m                "friendsofphp/php-cs-fixer": "^3.2",[m
+[32m+[m[32m                "jean85/composer-provided-replaced-stub-package": "^1.0",[m
+[32m+[m[32m                "phpstan/phpstan": "^2.0",[m
+[32m+[m[32m                "phpunit/phpunit": "^7.5|^8.5|^9.6",[m
+[32m+[m[32m                "rector/rector": "^2.0",[m
+[32m+[m[32m                "vimeo/psalm": "^4.3 || ^5.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "type": "library",[m
+[32m+[m[32m            "extra": {[m
+[32m+[m[32m                "branch-alias": {[m
+[32m+[m[32m                    "dev-master": "1.x-dev"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "autoload": {[m
+[32m+[m[32m                "psr-4": {[m
+[32m+[m[32m                    "Jean85\\": "src/"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "notification-url": "https://packagist.org/downloads/",[m
+[32m+[m[32m            "license": [[m
+[32m+[m[32m                "MIT"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "authors": [[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "name": "Alessandro Lai",[m
+[32m+[m[32m                    "email": "alessandro.lai85@gmail.com"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "description": "A library to get pretty versions strings of installed dependencies",[m
+[32m+[m[32m            "keywords": [[m
+[32m+[m[32m                "composer",[m
+[32m+[m[32m                "package",[m
+[32m+[m[32m                "release",[m
+[32m+[m[32m                "versions"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "support": {[m
+[32m+[m[32m                "issues": "https://github.com/Jean85/pretty-package-versions/issues",[m
+[32m+[m[32m                "source": "https://github.com/Jean85/pretty-package-versions/tree/2.1.1"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "time": "2025-03-19T14:43:43+00:00",[m
+[32m+[m[32m            "published-time": "2025-03-19T14:50:06+00:00"[m
+[32m+[m[32m        },[m
+         {[m
+             "name": "laravel/agent-detector",[m
+             "version": "v2.0.5",[m
+[36m@@ -6910,18 +7177,79 @@[m
+             "time": "2026-08-19T19:37:52+00:00",[m
+             "published-time": "2026-08-19T19:38:57+00:00"[m
+         },[m
+[32m+[m[32m        {[m
+[32m+[m[32m            "name": "myclabs/deep-copy",[m
+[32m+[m[32m            "version": "1.14.0",[m
+[32m+[m[32m            "source": {[m
+[32m+[m[32m                "type": "git",[m
+[32m+[m[32m                "url": "https://github.com/myclabs/DeepCopy.git",[m
+[32m+[m[32m                "reference": "8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "dist": {[m
+[32m+[m[32m                "type": "zip",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/myclabs/DeepCopy/zipball/8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",[m
+[32m+[m[32m                "reference": "8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",[m
+[32m+[m[32m                "shasum": ""[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require": {[m
+[32m+[m[32m                "php": "^8.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "conflict": {[m
+[32m+[m[32m                "doctrine/collections": "<1.6.8",[m
+[32m+[m[32m                "doctrine/common": "<2.13.3 || >=3 <3.2.2"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require-dev": {[m
+[32m+[m[32m                "doctrine/collections": "^1.6.8",[m
+[32m+[m[32m                "doctrine/common": "^2.13.3 || ^3.2.2",[m
+[32m+[m[32m                "phpspec/prophecy": "^1.10",[m
+[32m+[m[32m                "phpunit/phpunit": "^7.5.20 || ^8.5.23 || ^9.5.13"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "type": "library",[m
+[32m+[m[32m            "autoload": {[m
+[32m+[m[32m                "files": [[m
+[32m+[m[32m                    "src/DeepCopy/deep_copy.php"[m
+[32m+[m[32m                ],[m
+[32m+[m[32m                "psr-4": {[m
+[32m+[m[32m                    "DeepCopy\\": "src/DeepCopy/"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "notification-url": "https://packagist.org/downloads/",[m
+[32m+[m[32m            "license": [[m
+[32m+[m[32m                "MIT"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "description": "Create deep copies (clones) of your objects",[m
+[32m+[m[32m            "keywords": [[m
+[32m+[m[32m                "clone",[m
+[32m+[m[32m                "copy",[m
+[32m+[m[32m                "duplicate",[m
+[32m+[m[32m                "object",[m
+[32m+[m[32m                "object graph"[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "support": {[m
+[32m+[m[32m                "issues": "https://github.com/myclabs/DeepCopy/issues",[m
+[32m+[m[32m                "source": "https://github.com/myclabs/DeepCopy/tree/1.14.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "funding": [[m
+[32m+[m[32m                {[m
+[32m+[m[32m                    "url": "https://github.com/mnapoli",[m
+[32m+[m[32m                    "type": "github"[m
+[32m+[m[32m                }[m
+[32m+[m[32m            ],[m
+[32m+[m[32m            "time": "2026-08-11T10:17:44+00:00",[m
+[32m+[m[32m            "published-time": "2026-08-11T10:29:20+00:00"[m
+[32m+[m[32m        },[m
+         {[m
+             "name": "nunomaduro/collision",[m
+[31m-            "version": "v8.9.6",[m
+[32m+[m[32m            "version": "v8.10.0",[m
+             "source": {[m
+                 "type": "git",[m
+                 "url": "https://github.com/nunomaduro/collision.git",[m
+[31m-                "reference": "68806f9257968f23775bee62970cb90925b79d51"[m
+[32m+[m[32m                "reference": "53f370ed010d1f6f3efabbc7b071ad4d66815e36"[m
+             },[m
+             "dist": {[m
+                 "type": "zip",[m
+[31m-                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/68806f9257968f23775bee62970cb90925b79d51",[m
+[31m-                "reference": "68806f9257968f23775bee62970cb90925b79d51",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/53f370ed010d1f6f3efabbc7b071ad4d66815e36",[m
+[32m+[m[32m                "reference": "53f370ed010d1f6f3efabbc7b071ad4d66815e36",[m
+                 "shasum": ""[m
+             },[m
+             "require": {[m
+[36m@@ -7004,71 +7332,558 @@[m
+                     "type": "patreon"[m
+                 }[m
+             ],[m
+[31m-            "time": "2026-11-10T17:06:52+00:00",[m
+[31m-            "published-time": "2026-11-10T17:23:22+00:00"[m
+[32m+[m[32m            "time": "2026-12-18T18:38:12+00:00",[m
+[32m+[m[32m            "published-time": "2026-12-21T15:59:09+00:00"[m
+         },[m
+         {[m
+[31m-            "name": "phar-io/manifest",[m
+[31m-            "version": "2.0.4",[m
+[32m+[m[32m            "name": "pestphp/pest",[m
+[32m+[m[32m            "version": "v5.5.0",[m
+             "source": {[m
+                 "type": "git",[m
+[31m-                "url": "https://github.com/phar-io/manifest.git",[m
+[31m-                "reference": "54750ef60c58e43759730615a392c31c80e23176"[m
+[32m+[m[32m                "url": "https://github.com/pestphp/pest.git",[m
+[32m+[m[32m                "reference": "1703341ac16931c7e2e04d9cf566a53d527d83bc"[m
+             },[m
+             "dist": {[m
+                 "type": "zip",[m
+[31m-                "url": "https://api.github.com/repos/phar-io/manifest/zipball/54750ef60c58e43759730615a392c31c80e23176",[m
+[31m-                "reference": "54750ef60c58e43759730615a392c31c80e23176",[m
+[32m+[m[32m                "url": "https://api.github.com/repos/pestphp/pest/zipball/1703341ac16931c7e2e04d9cf566a53d527d83bc",[m
+[32m+[m[32m                "reference": "1703341ac16931c7e2e04d9cf566a53d527d83bc",[m
+                 "shasum": ""[m
+             },[m
+             "require": {[m
+[31m-                "ext-dom": "*",[m
+[31m-                "ext-libxml": "*",[m
+[31m-                "ext-phar": "*",[m
+[31m-                "ext-xmlwriter": "*",[m
+[31m-                "phar-io/version": "^3.0.1",[m
+[31m-                "php": "^7.2 || ^8.0"[m
+[32m+[m[32m                "brianium/paratest": "^7.29.0",[m
+[32m+[m[32m                "nunomaduro/collision": "^8.10.0",[m
+[32m+[m[32m                "nunomaduro/termwind": "^2.4.1",[m
+[32m+[m[32m                "pestphp/pest-plugin": "^5.0.0",[m
+[32m+[m[32m                "pestphp/pest-plugin-arch": "^5.0.0",[m
+[32m+[m[32m                "pestphp/pest-plugin-mutate": "^5.0.2",[m
+[32m+[m[32m                "pestphp/pest-plugin-profanity": "^5.0.2",[m
+[32m+[m[32m                "php": "^8.4",[m
+[32m+[m[32m                "phpunit/phpunit": "^13.4.7",[m
+[32m+[m[32m                "symfony/process": "^8.2.2"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "conflict": {[m
+[32m+[m[32m                "filp/whoops": "<2.18.3",[m
+[32m+[m[32m                "laravel/boost": "<2.6.0",[m
+[32m+[m[32m                "phpunit/phpunit": ">13.4.7",[m
+[32m+[m[32m                "sebastian/exporter": "<7.0.0",[m
+[32m+[m[32m                "webmozart/assert": "<1.11.0"[m
+[32m+[m[32m            },[m
+[32m+[m[32m            "require-dev": {[m
+[32m+[m[32m                "pestphp/pest-dev-tools": "^5.0.0",[m
+[32m+[m[32m                "pestphp/pest-plugin-browser": "^5.3.0",[m
+[32m+[m[32m                "pestphp/pest-plugin-phpstan": "^5.4.1",[m
+[32m+[m[32m                "pestphp/pest-plugin-rector": "^5.1.0",[m
+[32m+[m[32m                "pestphp/pest-plugin-type-coverage": "^5.1.2",[m
+[32m+[m[32m                "phpstan/phpstan": "^2.3.5 <2.3.6",[m
+[32m+[m[32m                "psy/psysh": "^0.12.24"[m
+             },[m
+[32m+[m[32m            "bin": [[m
+[32m+[m[32m                "bin/pest"[m
+[32m+[m[32m            ],[m
+             "type": "library",[m
+             "extra": {[m
+[31m-                "branch-alias": {[m
+[31m-                    "dev-master": "2.0.x-dev"[m
+[32m+[m[32m                "pest": {[m
+[32m+[m[32m                    "plugins": [[m
+[32m+[m[32m                        "Pest\\Mutate\\Plugins\\Mutate",[m
+[32m+[m[32m                        "Pest\\Plugins\\Configuration",[m
+[32m+[m[32m                        "Pest\\Plugins\\Bail",[m
+[32m+[m[32m                        "Pest\\Plugins\\Cache",[m
+[32m+[m[32m                        "Pest\\Plugins\\Coverage",[m
+[32m+[m[32m                        "Pest\\Plugins\\Init",[m
+[32m+[m[32m                        "Pest\\Plugins\\Environment",[m
+[32m+[m[32m                        "Pest\\Plugins\\Help",[m
+[32m+[m[32m                        "Pest\\Plugins\\Memory",[m
+[32m+[m[32m                        "Pest\\Plugins\\Only",[m
+[32m+[m[32m                        "Pest\\Plugins\\Printer",[m
+[32m+[m[32m                        "Pest\\Plugins\\ProcessIsolation",[m
+[32m+[m[32m                        "Pest\\Plugins\\Profile",[m
+[32m+[m[32m                        "Pest\\Plugins\\Retry",[m
+[32m+[m[32m                        "Pest\\Plugins\\Snapshot",[m
+[32m+[m[32m                        "Pest\\Plugins\\Verbose",[m
+[32m+[m[32m                        "Pest\\Plugins\\Version",[m
+[32m+[m[32m                        "Pest\\Plugins\\Shard",[m
+[32m+[m[32m                        "Pest\\Plugins\\Tia",[m
+[32m+[m[32m                        "Pest\\Plugins\\Parallel"[m
+[32m+[m[32m                    ][m
+[32m+[m[32m                },[m
+[32m+[m[32m                "phpstan": {[m
+[32m+[m[32m                    "includes": [[m
+[32m+[m[32m                        "extension.neon"[m
+[32m+[m[32m                    ][m
+                 }[m
+             },[m
+             "autoload": {[m
+[31m-                "classmap": [[m
+[31m-                    "src/"[m
+[31m-                ][m
+[32m+[m[32m                "files": [[m
+[32m+[m[32m                    "src/Functions.php",[m
+[32m+[m[32m                    "src/Pest.php"[m
+[32m+[m[32m                ],[m
+[32m+[m[32m                "psr-4": {[m
+[32m+[m[32m                    "Pest\\": "src/"[m
+[32m+[m[32m                }[m
+             },[m
+             "notification-url": "https://packagist.org/downloads/",[m
+             "license": [[m
+[31m-                "BSD-3-Clause"[m
+[32m+[m[32m                "MIT"[m
+             ],[m
+             "authors": [[m
+                 {[m
+[31m-                    "name": "Arne Blankerts",[m
+[31m-                    "email": "arne@blankerts.de",[m
+[31m-                    "role": "Developer"[m
+[31m-                },[m
+[31m-                {[m
+[31m-                    "name": "Sebastian Heuer",[m
+[31m-                    "email": "sebastian@phpeople.de",[m
+[31m-                    "role": "Developer"[m
+[31m-                },[m
+[31m-                {[m
+[31m-                    "name": "Sebastian Bergmann",[m
+[31m-                    "email": "sebastian@phpunit.de",[m
+[31m-                    "role": "Developer"[m
+[32m+[m[32m                    "name": "Nuno Maduro",[m
+[32m+[m[32m                    "email":
