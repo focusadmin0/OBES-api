@@ -24,6 +24,8 @@ class RoleSeeder extends Seeder
     public const PROGRAM_CHAIR = 'program_chair';
     public const FACULTY = 'faculty';
     public const STUDENT = 'student';
+    public const CQI_COMMITTEE = 'cqicommittee';
+    public const GUEST = 'guest';
 
     public const ROLES = [
         self::ADMIN,
@@ -32,6 +34,8 @@ class RoleSeeder extends Seeder
         self::PROGRAM_CHAIR,
         self::FACULTY,
         self::STUDENT,
+        self::GUEST,
+        self::CQI_COMMITTEE,
     ];
 
     public function run(): void
