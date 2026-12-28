@@ -11,7 +11,7 @@ class RoleSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_it_creates_all_six_roles(): void
+    public function test_it_creates_all_eight_roles(): void
     {
         $this->seed(RoleSeeder::class);
 
