@@ -8,6 +8,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -63,6 +64,26 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
+    }
+
+    /**
+     * Departments where this user is the dean.
+     *
+     * @return HasMany<Department, $this>
+     */
+    public function deanOfDepartments(): HasMany
+    {
+        return $this->hasMany(Department::class, 'dean_user_id');
+    }
+
+    /**
+     * Programs where this user is the program chair.
+     *
+     * @return HasMany<Program, $this>
+     */
+    public function chairedPrograms(): HasMany
+    {
+        return $this->hasMany(Program::class, 'chair_user_id');
     }
 
     /**
