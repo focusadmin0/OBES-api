@@ -19,12 +19,19 @@ class RoleSeeder extends Seeder
      * Show friendly labels like "Program Chair" in the Angular UI.
      */
     public const ADMIN = 'admin';
+
     public const REGISTRAR = 'registrar';
+
     public const DEAN = 'dean';
+
     public const PROGRAM_CHAIR = 'program_chair';
+
     public const FACULTY = 'faculty';
+
     public const STUDENT = 'student';
+
     public const CQI_COMMITTEE = 'cqicommittee';
+
     public const GUEST = 'guest';
 
     public const ROLES = [
