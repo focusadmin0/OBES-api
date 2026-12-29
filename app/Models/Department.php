@@ -65,6 +65,16 @@ class Department extends Model
         return $this->hasMany(Course::class);
     }
 
+    /**
+     * Faculty whose home department this is.
+     *
+     * @return HasMany<Faculty, $this>
+     */
+    public function faculty(): HasMany
+    {
+        return $this->hasMany(Faculty::class);
+    }
+
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true);

@@ -83,6 +83,26 @@ class Curriculum extends Model
             ->withTimestamps();
     }
 
+    /**
+     * Sections that follow this curriculum.
+     *
+     * @return HasMany<Section, $this>
+     */
+    public function sections(): HasMany
+    {
+        return $this->hasMany(Section::class);
+    }
+
+    /**
+     * Students who follow this curriculum.
+     *
+     * @return HasMany<Student, $this>
+     */
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status === CurriculumStatus::Active;

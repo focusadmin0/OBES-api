@@ -84,6 +84,24 @@ class Program extends Model
         return $this->curricula()->where('status', CurriculumStatus::Active);
     }
 
+    /**
+     * Sections of every term.
+     *
+     * @return HasMany<Section, $this>
+     */
+    public function sections(): HasMany
+    {
+        return $this->hasMany(Section::class);
+    }
+
+    /**
+     * @return HasMany<Student, $this>
+     */
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
+
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true);

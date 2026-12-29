@@ -134,6 +134,16 @@ class Course extends Model
     }
 
     /**
+     * Faculty qualified to teach this course (pivot faculty_courses, no timestamps).
+     *
+     * @return BelongsToMany<Faculty, $this>
+     */
+    public function qualifiedFaculty(): BelongsToMany
+    {
+        return $this->belongsToMany(Faculty::class, 'faculty_courses');
+    }
+
+    /**
      * $course->total_units  →  lecture + lab units
      */
     protected function totalUnits(): Attribute

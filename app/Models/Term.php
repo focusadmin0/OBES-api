@@ -6,6 +6,7 @@ use App\Enums\Semester;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -56,6 +57,17 @@ class Term extends Model
     {
         return Attribute::get(fn () => "{$this->school_year} {$this->semester->label()}");
     }
+
+    /**
+     * Sections that exist in this term.
+     *
+     * @return HasMany<Section, $this>
+     */
+    public function sections(): HasMany
+    {
+        return $this->hasMany(Section::class);
+    }
+
 
     /**
      * Term::active()->first()
