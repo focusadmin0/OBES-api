@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -84,6 +85,26 @@ class User extends Authenticatable
     public function chairedPrograms(): HasMany
     {
         return $this->hasMany(Program::class, 'chair_user_id');
+    }
+
+    /**
+     * The faculty profile, when this user is a faculty member.
+     *
+     * @return HasOne<Faculty, $this>
+     */
+    public function facultyProfile(): HasOne
+    {
+        return $this->hasOne(Faculty::class);
+    }
+
+    /**
+     * The student profile, when this user is a student.
+     *
+     * @return HasOne<Student, $this>
+     */
+    public function studentProfile(): HasOne
+    {
+        return $this->hasOne(Student::class);
     }
 
     /**
